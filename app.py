@@ -58,17 +58,18 @@ STYLE = """
 <style>
 .hero {
   padding: 1.6rem 1.8rem; border-radius: 16px; margin-bottom: .6rem;
-  background: radial-gradient(600px 220px at 0% 0%, rgba(184,53,95,.45), transparent 70%),
-              linear-gradient(135deg, #2a1019, #1a1418 60%);
-  border: 1px solid #4a1b2c;
+  background: radial-gradient(600px 220px at 0% 0%, rgba(59,130,246,.40), transparent 70%),
+              linear-gradient(135deg, #12204a, #0f172a 60%);
+  border: 1px solid #1e3a8a;
 }
-.hero .eyebrow { color: #f2c6d1; font-size: .78rem; font-weight: 700; letter-spacing: .14em; }
+.hero .eyebrow { color: #bfdbfe; font-size: .78rem; font-weight: 700; letter-spacing: .14em; }
 .hero h1 { margin: .2rem 0 .3rem; padding: 0; font-size: 2.3rem; letter-spacing: -.02em; }
-.hero p { margin: 0; color: #cfc9d3; }
+.hero p { margin: 0; color: #c3cfe2; }
 .step { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-right: .55rem;
-  border-radius: 8px; background: #8e1f3f; color: #fff; font-size: .95rem; font-weight: 700; vertical-align: .15rem; }
+  border-radius: 8px; background: #2563eb; color: #fff; font-size: .95rem; font-weight: 700; vertical-align: .15rem; }
 .section-title { font-size: 1.45rem; font-weight: 700; margin: 1.4rem 0 .1rem; }
-[data-testid="stMetric"] { background: #1f1c22; border: 1px solid #2f2b33; border-radius: 12px; padding: .8rem 1rem; }
+[data-testid="stMetric"] { background: #111a2e; border: 1px solid #1e2a40; border-radius: 12px; padding: .8rem 1rem; }
+[data-testid="stMetricValue"] { font-size: 1.55rem; font-weight: 600; }
 </style>
 """
 
