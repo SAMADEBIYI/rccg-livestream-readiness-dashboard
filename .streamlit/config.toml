@@ -5,9 +5,9 @@ address = "127.0.0.1"
 gatherUsageStats = false
 
 [theme]
-base = "light"
-primaryColor = "#18735E"
-backgroundColor = "#FBFCFA"
-secondaryBackgroundColor = "#EAF2EC"
-textColor = "#172D26"
+base = "dark"
+primaryColor = "#1C8064"
+backgroundColor = "#111614"
+secondaryBackgroundColor = "#1B2320"
+textColor = "#E6ECE9"
 font = "sans serif"
