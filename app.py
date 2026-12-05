@@ -92,18 +92,18 @@ def main():
     st.caption("TCP checks run from the computer hosting this dashboard and measure reachability to the selected service port.")
     if st.button("Run network checks", type="primary",
                  disabled=not any(host for host, _ in endpoints)):
-        with st.spinner("Checking device endpoints…"):
-            with ThreadPoolExecutor(max_workers=len(DEVICES)) as pool:
-                results = list(pool.map(check_device, endpoints))
-        st.session_state.network = (endpoints, results, datetime.now().astimezone().isoformat(timespec="seconds"))
-    saved_endpoints, results, observed = st.session_state.get("network", ([], [], ""))
+        with st.spinner("Checking device endpoints…"), ThreadPoolExecutor(max_workers=len(DEVICES)) as pool:
+            results = list(pool.map(check_device, endpoints))
+        st.session_state.network = (endpoints, results, datetime.now().astimezone())
+    saved_endpoints, results, checked_at = st.session_state.get("network", ([], [], None))
+    observed = checked_at.isoformat(timespec="seconds") if checked_at else ""
     automatic = []
     all_current = saved_endpoints == endpoints
     if all_current:
-        st.caption(f"Last run {observed}")
+        st.caption(f"Last run at {checked_at:%H:%M:%S} on {checked_at:%d %b %Y}")
     elif not any(host for host, _ in endpoints):
         st.caption("Add a device address in the sidebar to enable the checks.")
-    for index, (column, (name, help_text)) in enumerate(zip(st.columns(2), DEVICES)):
+    for index, (column, (name, help_text)) in enumerate(zip(st.columns(2), DEVICES, strict=True)):
         host, port = endpoints[index]
         target = f"[{host}]:{port}" if ":" in host else f"{host}:{port}" if host else ""
         if not host:
@@ -123,7 +123,7 @@ def main():
     st.subheader("Production checklist", anchor=False)
     st.caption("Verify each item at the desk, then mark it Pass or Fail.")
     manual = []
-    for index, (column, (name, instruction, troubleshooting)) in enumerate(zip(st.columns(3), CHECKLIST)):
+    for column, (name, instruction, troubleshooting) in zip(st.columns(3), CHECKLIST, strict=True):
         with column.container(border=True):
             st.markdown(f"**{name}**")
             st.write(instruction)
