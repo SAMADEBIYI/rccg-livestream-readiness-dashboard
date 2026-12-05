@@ -2,6 +2,16 @@
 
 A Streamlit dashboard for pre-service connectivity checks, production checklists, and CSV readiness reports.
 
+## Screenshots
+
+All five checks passed:
+
+![Dashboard with every check passing](docs/screenshots/ready.png)
+
+One device unreachable:
+
+![Dashboard flagging a failed network check](docs/screenshots/needs-attention.png)
+
 ## Run locally
 
 Use Python 3.11 or newer. Run these commands from the project root.
