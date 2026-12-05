@@ -1,5 +1,7 @@
 # RCCG Livestream Readiness Dashboard
 
+[![Tests](https://github.com/SAMADEBIYI/rccg-livestream-readiness-dashboard/actions/workflows/tests.yml/badge.svg)](https://github.com/SAMADEBIYI/rccg-livestream-readiness-dashboard/actions/workflows/tests.yml)
+
 A Streamlit dashboard for pre-service connectivity checks, production checklists, and CSV readiness reports.
 
 ## Screenshots
