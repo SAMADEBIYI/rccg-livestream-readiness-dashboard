@@ -25,3 +25,10 @@ Open http://127.0.0.1:8501. Run Streamlit on a computer that can reach the produ
 3. Add follow-up notes and download the CSV. The dashboard reports Ready after all five checks pass. Any failure flags Needs attention.
 
 Current results and notes live in the browser session. Download the report before refreshing or closing the tab. For a local walkthrough, point a device check at `127.0.0.1` port `8501` while Streamlit is running. That tests the dashboard's TCP probe against Streamlit itself.
+
+## Run tests
+
+```sh
+python -m pip install pytest
+python -m pytest
+```
