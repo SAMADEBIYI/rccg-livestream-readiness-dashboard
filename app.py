@@ -51,6 +51,7 @@ STYLE = """
 <style>
 [data-testid="stMetric"] { border: 1px solid #232b38; border-radius: 8px; padding: .7rem .9rem; }
 [data-testid="stMetricValue"] { font-size: 1.4rem; font-weight: 600; }
+[data-testid="stMetricValue"] * { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; word-break: normal !important; overflow-wrap: normal !important; }
 h1 { font-size: 2rem !important; font-weight: 650 !important; }
 </style>
 """
@@ -157,7 +158,7 @@ def main():
         network, checklist, overall = st.columns(3)
         network.metric("Network", f"{[row[2] for row in automatic].count('Pass')} / {len(automatic)} passed")
         checklist.metric("Checklist", f"{[row[2] for row in manual].count('Pass')} / {len(manual)} passed")
-        overall.metric("Overall", verdict)
+        overall.metric("Overall", "Incomplete" if verdict == "Checks incomplete" else verdict)
         st.progress(passed / len(statuses), text=f"{passed} of {len(statuses)} checks passed")
 
 
